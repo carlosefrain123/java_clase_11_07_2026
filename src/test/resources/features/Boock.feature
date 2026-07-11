@@ -10,3 +10,13 @@ Feature: APIS from Booking
     Given el actor establece el endpoint de booking
     When el actor realiza una solicitud GET
     Then el codigo de respuesta debe ser 200
+
+  @CP02_Booking @Patch_Booking @Booking
+  Scenario Outline: Crear un booking exitosamente
+    Given el actor establece el endpoint de booking
+    When el actor crea un booking con el "<firstname>" "<lastname>" "<totalprice>" "<depositpaid>" "<checkin>" "<checkout>" "<additionalneeds>"
+    Then el codigo de respuesta debe ser 200
+
+    Examples:
+      | firstname | lastname | totalprice | depositpaid | checkin    | checkout   | additionalneeds |
+      | Mario     | Castilla | 111        | true        | 2018-01-01 | 2019-01-01 | Breakfast       |

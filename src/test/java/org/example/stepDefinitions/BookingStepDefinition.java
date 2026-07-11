@@ -11,6 +11,7 @@ import net.serenitybdd.screenplay.actors.OnlineCast;
 import net.serenitybdd.screenplay.rest.abilities.CallAnApi;
 import org.example.Questions.ResponseCode;
 import org.example.Tasks.GetAllBookings;
+import org.example.Tasks.PostBooking;
 import org.slf4j.LoggerFactory;
 import org.slf4j.Logger;
 
@@ -19,7 +20,6 @@ import static net.serenitybdd.screenplay.actors.OnStage.theActorInTheSpotlight;
 import static org.hamcrest.CoreMatchers.equalTo;
 
 //3. Primero creamos el Boock.feature y con el mouse creamos el create definitions
-//version 1
 public class BookingStepDefinition {
     public static Logger LOGGER= LoggerFactory.getLogger((BookingStepDefinition.class));
     @Before
@@ -44,5 +44,11 @@ public class BookingStepDefinition {
     public void elCodigoDeRespuestaDebeSer(int responseCode) {
         // Write code here that turns the phrase above into concrete actions
         theActorInTheSpotlight().should(seeThat("el codigo de respuesta",ResponseCode.getStatus(),equalTo(responseCode)));
+    }
+    //Agregar las comillas como literales en el regex
+    //version 2
+    @When("^el actor crea un booking con el \"(.*?)\" \"(.*?)\" \"(.*?)\" \"(.*?)\" \"(.*?)\" \"(.*?)\" \"(.*?)\"$")
+    public void elActorCreaUnBookingConEl(String firstname, String lastname, String totalprice, String depositpaid, String checkin, String checkout, String additionalneeds) {
+        theActorInTheSpotlight().attemptsTo(PostBooking.fromPage(firstname, lastname, totalprice, depositpaid, checkin, checkout, additionalneeds));
     }
 }

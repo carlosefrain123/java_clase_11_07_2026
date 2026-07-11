@@ -6,6 +6,7 @@ import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Task;
 import net.serenitybdd.screenplay.rest.interactions.Get;
 //5
+//version 1
 import static net.serenitybdd.screenplay.Tasks.instrumented;
 
 public class GetAllBookings implements Task {

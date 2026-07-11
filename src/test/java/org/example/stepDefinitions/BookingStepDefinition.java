@@ -19,6 +19,7 @@ import static net.serenitybdd.screenplay.actors.OnStage.theActorInTheSpotlight;
 import static org.hamcrest.CoreMatchers.equalTo;
 
 //3. Primero creamos el Boock.feature y con el mouse creamos el create definitions
+//version 1
 public class BookingStepDefinition {
     public static Logger LOGGER= LoggerFactory.getLogger((BookingStepDefinition.class));
     @Before

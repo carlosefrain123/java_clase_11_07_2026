@@ -12,6 +12,7 @@ import net.serenitybdd.screenplay.rest.abilities.CallAnApi;
 import org.example.Questions.ResponseCode;
 import org.example.Tasks.GetAllBookings;
 import org.example.Tasks.PostBooking;
+import org.example.Tasks.PostToken;
 import org.slf4j.LoggerFactory;
 import org.slf4j.Logger;
 
@@ -50,5 +51,11 @@ public class BookingStepDefinition {
     @When("^el actor crea un booking con el \"(.*?)\" \"(.*?)\" \"(.*?)\" \"(.*?)\" \"(.*?)\" \"(.*?)\" \"(.*?)\"$")
     public void elActorCreaUnBookingConEl(String firstname, String lastname, String totalprice, String depositpaid, String checkin, String checkout, String additionalneeds) {
         theActorInTheSpotlight().attemptsTo(PostBooking.fromPage(firstname, lastname, totalprice, depositpaid, checkin, checkout, additionalneeds));
+    }
+
+    @When("^el actor actualiza un booking con los datos (.*) (.*) (.*)$")
+    public void elActorActualizaUnBookingConLosDatos(String firstname, String lastname, String totalprice) {
+        theActorInTheSpotlight().attemptsTo(PostToken.generateToken());
+        System.out.println(PostToken.generateToken());
     }
 }

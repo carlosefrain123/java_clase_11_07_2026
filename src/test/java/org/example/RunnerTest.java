@@ -12,6 +12,4 @@ import org.junit.runner.RunWith;
         tags= "@CP03_Booking or @CP04_Booking"
 )
 public class RunnerTest {
-
-
 }

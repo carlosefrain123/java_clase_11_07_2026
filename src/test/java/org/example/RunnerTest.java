@@ -9,7 +9,9 @@ import org.junit.runner.RunWith;
 @CucumberOptions(
         features = "src/test/resources/features",
         glue= "org.example",
-        tags= "@CP03_Booking"
+        tags= "@CP03_Booking or @CP04_Booking"
 )
 public class RunnerTest {
+
+
 }

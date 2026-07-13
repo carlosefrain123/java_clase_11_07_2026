@@ -10,9 +10,7 @@ import net.serenitybdd.screenplay.actors.OnStage;
 import net.serenitybdd.screenplay.actors.OnlineCast;
 import net.serenitybdd.screenplay.rest.abilities.CallAnApi;
 import org.example.Questions.ResponseCode;
-import org.example.Tasks.GetAllBookings;
-import org.example.Tasks.PostBooking;
-import org.example.Tasks.PostToken;
+import org.example.Tasks.*;
 import org.slf4j.LoggerFactory;
 import org.slf4j.Logger;
 
@@ -57,5 +55,19 @@ public class BookingStepDefinition {
     public void elActorActualizaUnBookingConLosDatos(String firstname, String lastname, String totalprice) {
         theActorInTheSpotlight().attemptsTo(PostToken.generateToken());
         System.out.println(PostToken.generateToken());
+    }
+    @Given("el actor se autentica")
+    public void elActorSeAutentica() {
+        theActorInTheSpotlight().attemptsTo(PostToken.generateToken());
+    }
+
+    @When("^el actor actualiza el booking con el \"(.*?)\" \"(.*?)\" \"(.*?)\"$")
+    public void elActorActualizaElBookingConEl(String firstname, String lastname, String totalprice) {
+        theActorInTheSpotlight().attemptsTo(PatchBooking.fromPage(firstname, lastname, totalprice));
+    }
+
+    @When("el actor elimina el booking")
+    public void elActorEliminaElBooking() {
+        theActorInTheSpotlight().attemptsTo(DeleteBooking.fromPage());
     }
 }
